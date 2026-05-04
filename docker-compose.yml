@@ -1,0 +1,49 @@
+services:
+
+  auth-service:
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    build: ./auth-service
+    container_name: auth-service
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL}
+
+  quiz-service:
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    build: ./quiz-service
+    container_name: quiz-service
+    ports:
+      - "3002:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL}
+
+  question-service:
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    build: ./question-service
+    container_name: question-service
+    ports:
+      - "3003:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL}
+
+  result-service:
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    build: ./result-service
+    container_name: result-service
+    ports:
+      - "3004:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL}
